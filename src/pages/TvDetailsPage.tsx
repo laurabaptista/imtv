@@ -1,3 +1,4 @@
+// src/pages/TvDetailsPage.tsx
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import Badge from "../components/Badge";
@@ -6,6 +7,7 @@ import CrewCard from "../components/CrewCard";
 import Loader from "../components/Loader";
 import PosterCard from "../components/PosterCard";
 import DetailsHero from "../components/DetailsHero";
+import ErrorMessage from "../components/ErrorMessage";
 
 type Tv = {
   id: number;
@@ -43,26 +45,34 @@ type Tv = {
 function TvDetailsPage() {
   const params = useParams();
   const [tv, setTv] = useState<Tv>();
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     const fetchTv = async () => {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/tv/${params.id}?append_to_response=credits,recommendations`,
-        {
-          headers: {
-            Authorization:
-              "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxNDg0Nzc3NDg1YzU4ZDY5ZmI4MDEwODQxZWZmZGMzYyIsIm5iZiI6MTc5MDcwNzUxMy42MDYwMDAyLCJzdWIiOiI2YWJjMDczOTlhMjA5NzQzNzUwODIxYTYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.HgpyR-OmPCuud67Z7Lg_Vw6nbfTCSbBVdmBod08pJUg",
+      try {
+        setError(false);
+        setTv(undefined);
+        const response = await fetch(
+          `https://api.themoviedb.org/3/tv/${params.id}?append_to_response=credits,recommendations`,
+          {
+            headers: {
+              Authorization:
+                "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxNDg0Nzc3NDg1YzU4ZDY5ZmI4MDEwODQxZWZmZGMzYyIsIm5iZiI6MTc5MDcwNzUxMy42MDYwMDAyLCJzdWIiOiI2YWJjMDczOTlhMjA5NzQzNzUwODIxYTYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.HgpyR-OmPCuud67Z7Lg_Vw6nbfTCSbBVdmBod08pJUg",
+            },
           },
-        },
-      );
-      const fetchedTv = await response.json();
-      console.log(fetchedTv);
-      setTv(fetchedTv);
+        );
+        if (!response.ok) throw new Error("Request failed");
+        setTv(await response.json());
+      } catch (e) {
+        console.log("error", e);
+        setError(true);
+      }
     };
     fetchTv();
   }, [params.id]);
 
+  if (error) return <ErrorMessage />;
   if (!tv) return <Loader />;
 
   const keyJobs = [

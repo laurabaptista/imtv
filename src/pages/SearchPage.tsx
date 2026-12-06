@@ -1,7 +1,9 @@
+// src/pages/SearchPage.tsx
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import PosterCard from "../components/PosterCard";
 import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 type Result = {
   id: number;
@@ -19,11 +21,13 @@ function SearchPage() {
   const query = searchParams.get("query") || "";
   const [results, setResults] = useState<Result[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const fetchResults = async () => {
       try {
         setLoading(true);
+        setError(false);
         const request = await fetch(
           `https://api.themoviedb.org/3/search/multi?query=${encodeURIComponent(query)}`,
           {
@@ -33,14 +37,16 @@ function SearchPage() {
             },
           },
         );
+        if (!request.ok) throw new Error("Request failed");
         const response = await request.json();
         setResults(
           response.results.filter(
             (result: Result) => result.media_type !== "person",
           ),
         );
-      } catch (error) {
-        console.log("error", error);
+      } catch (e) {
+        console.log("error", e);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -54,9 +60,11 @@ function SearchPage() {
       <h2>Results for: {query}</h2>
 
       {loading && <Loader />}
+      {error && <ErrorMessage />}
 
       <div className="row">
         {!loading &&
+          !error &&
           results.map((result) => (
             <PosterCard
               key={`${result.media_type}-${result.id}`}
@@ -66,7 +74,7 @@ function SearchPage() {
           ))}
       </div>
 
-      {!loading && results.length === 0 && <p>No results found.</p>}
+      {!loading && !error && results.length === 0 && <p>No results found.</p>}
     </div>
   );
 }

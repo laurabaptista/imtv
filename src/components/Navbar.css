@@ -95,3 +95,42 @@
 .navbar > * {
   grid-row: 1;
 }
+
+@media (max-width: 900px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    row-gap: 12px;
+  }
+
+  .navbar .navbar-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+  }
+
+  .navbar .navbar-right {
+    grid-column: 2;
+  }
+
+  .navbar-links button {
+    padding: 0 20px;
+  }
+
+  .navbar-search input {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-links {
+    gap: 8px;
+  }
+
+  .navbar-links button {
+    padding: 0 14px;
+  }
+
+  .navbar-search input {
+    width: 80px;
+  }
+}

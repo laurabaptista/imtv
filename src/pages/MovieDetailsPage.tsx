@@ -6,6 +6,7 @@ import CrewCard from "../components/CrewCard";
 import Loader from "../components/Loader";
 import PosterCard from "../components/PosterCard";
 import DetailsHero from "../components/DetailsHero";
+import ErrorMessage from "../components/ErrorMessage";
 
 type Movie = {
   id: number;
@@ -41,26 +42,34 @@ type Movie = {
 function MovieDetailsPage() {
   const params = useParams();
   const [movie, setMovie] = useState<Movie>();
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
     const fetchMovie = async () => {
-      const response = await fetch(
-        `https://api.themoviedb.org/3/movie/${params.id}?append_to_response=credits,recommendations`,
-        {
-          headers: {
-            Authorization:
-              "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxNDg0Nzc3NDg1YzU4ZDY5ZmI4MDEwODQxZWZmZGMzYyIsIm5iZiI6MTc5MDcwNzUxMy42MDYwMDAyLCJzdWIiOiI2YWJjMDczOTlhMjA5NzQzNzUwODIxYTYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.HgpyR-OmPCuud67Z7Lg_Vw6nbfTCSbBVdmBod08pJUg",
+      try {
+        setError(false);
+        setMovie(undefined);
+        const response = await fetch(
+          `https://api.themoviedb.org/3/movie/${params.id}?append_to_response=credits,recommendations`,
+          {
+            headers: {
+              Authorization:
+                "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxNDg0Nzc3NDg1YzU4ZDY5ZmI4MDEwODQxZWZmZGMzYyIsIm5iZiI6MTc5MDcwNzUxMy42MDYwMDAyLCJzdWIiOiI2YWJjMDczOTlhMjA5NzQzNzUwODIxYTYiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.HgpyR-OmPCuud67Z7Lg_Vw6nbfTCSbBVdmBod08pJUg",
+            },
           },
-        },
-      );
-      const fetchedMovie = await response.json();
-      console.log(fetchedMovie);
-      setMovie(fetchedMovie);
+        );
+        if (!response.ok) throw new Error("Request failed");
+        setMovie(await response.json());
+      } catch (e) {
+        console.log("error", e);
+        setError(true);
+      }
     };
     fetchMovie();
   }, [params.id]);
 
+  if (error) return <ErrorMessage />;
   if (!movie) return <Loader />;
 
   const keyJobs = [

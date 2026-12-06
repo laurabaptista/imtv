@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import PosterCard from "../components/PosterCard";
 import Loader from "../components/Loader";
+import ErrorMessage from "../components/ErrorMessage";
 
 type Show = {
   id: number;
@@ -26,11 +27,13 @@ const titles: Record<TvCategory, string> = {
 function TvSection(props: TvSectionProps) {
   const [shows, setShows] = useState<Show[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const fetchShows = async () => {
       try {
         setLoading(true);
+        setError(false);
         const request = await fetch(
           `https://api.themoviedb.org/3/tv/${props.category}`,
           {
@@ -40,12 +43,12 @@ function TvSection(props: TvSectionProps) {
             },
           },
         );
-
+        if (!request.ok) throw new Error("Request failed");
         const response = await request.json();
-        console.log("response", props.category, response);
         setShows(response.results);
-      } catch (error) {
-        console.log("error", error);
+      } catch (e) {
+        console.log("error", e);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -59,16 +62,17 @@ function TvSection(props: TvSectionProps) {
       <h2>{titles[props.category]}</h2>
 
       {loading && <Loader />}
+      {error && <ErrorMessage />}
 
       <div className={props.category === "popular" ? "row" : "row row-scroll"}>
         {!loading &&
-          shows.length > 0 &&
+          !error &&
           shows.map((show) => {
             return <PosterCard key={show.id} type="tv" item={show} />;
           })}
       </div>
 
-      {!loading && shows.length === 0 && <div>No data</div>}
+      {!loading && !error && shows.length === 0 && <div>No data</div>}
     </section>
   );
 }

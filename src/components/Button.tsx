@@ -2,7 +2,7 @@ import "./Button.css";
 
 type ButtonProps = {
   children: string;
-  variant?: "color1" | "color2";
+  variant?: "color1" | "color2" | "color3";
   onClick?: () => void;
 };
 
