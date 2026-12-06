@@ -3,6 +3,7 @@ import type { FormEvent } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import Button from "./Button";
 import "./Navbar.css";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
   const [text, setText] = useState("");
@@ -33,6 +34,8 @@ function Navbar() {
           </NavLink>
         </div>
 
+        <div className="navbar-right"></div>
+
         <form className="navbar-search" onSubmit={handleSubmit}>
           <svg
             width="18"
@@ -54,6 +57,7 @@ function Navbar() {
             onChange={(event) => setText(event.target.value)}
           />
         </form>
+        <ThemeToggle />
       </nav>
     </header>
   );

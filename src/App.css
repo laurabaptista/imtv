@@ -1,10 +1,30 @@
 :root {
+  color-scheme: dark;
   --bg-start: #0c0b11;
   --bg-end: #1d1a3a;
   --text: #ffffff;
   --text-muted: #a5a3b8;
   --accent: #7b5bf5;
   --card: rgba(255, 255, 255, 0.06);
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-hover: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --nav-bg: rgba(12, 11, 17, 0.6);
+  --star-empty: rgba(255, 255, 255, 0.25);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg-start: #f6f5fb;
+  --bg-end: #e4e0f5;
+  --text: #17151f;
+  --text-muted: #5f5c70;
+  --card: rgba(0, 0, 0, 0.05);
+  --glass: rgba(0, 0, 0, 0.06);
+  --glass-hover: rgba(0, 0, 0, 0.1);
+  --glass-border: rgba(0, 0, 0, 0.15);
+  --nav-bg: rgba(246, 245, 251, 0.7);
+  --star-empty: rgba(0, 0, 0, 0.2);
 }
 
 * {

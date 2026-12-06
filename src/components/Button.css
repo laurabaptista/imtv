@@ -22,12 +22,13 @@
 }
 
 .button.color2 {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text);
+  background: var(--glass);
+  border-color: var(--glass-border);
 }
 
 .button.color2:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--glass-hover);
   border-color: var(--accent);
 }
 

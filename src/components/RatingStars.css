@@ -7,15 +7,11 @@
 }
 
 .rating-stars .star.empty {
-  color: rgba(255, 255, 255, 0.25);
+  color: var(--star-empty);
 }
 
 .rating-stars .star.half {
-  background: linear-gradient(
-    90deg,
-    #e8d079 50%,
-    rgba(255, 255, 255, 0.25) 50%
-  );
+  background: linear-gradient(90deg, #f5c518 50%, var(--star-empty) 50%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
