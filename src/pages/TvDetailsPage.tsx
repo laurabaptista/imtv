@@ -8,6 +8,7 @@ import PosterCard from "../components/PosterCard";
 import DetailsHero from "../components/DetailsHero";
 
 type Tv = {
+  id: number;
   name: string;
   tagline: string;
   overview: string;
@@ -85,8 +86,16 @@ function TvDetailsPage() {
         backdrop_path={tv.backdrop_path}
         poster_path={tv.poster_path}
         rating={tv.vote_average}
-        year={tv.first_air_date.slice(0, 4)}
+        year={tv.first_air_date?.slice(0, 4) || ""}
         extra={`${tv.number_of_seasons} seasons`}
+        favorite={{
+          id: tv.id,
+          type: "tv",
+          title: tv.name,
+          poster_path: tv.poster_path,
+          vote_average: tv.vote_average,
+          release_date: tv.first_air_date,
+        }}
       >
         {tv.genres.map((genre) => (
           <Badge key={genre.id}>{genre.name}</Badge>

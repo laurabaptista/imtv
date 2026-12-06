@@ -28,6 +28,9 @@ function Navbar() {
           <NavLink to="/tv">
             <Button variant="color2">TV Shows</Button>
           </NavLink>
+          <NavLink to="/favorites">
+            <Button variant="color2">Favorites</Button>
+          </NavLink>
         </div>
 
         <form className="navbar-search" onSubmit={handleSubmit}>

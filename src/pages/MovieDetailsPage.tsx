@@ -8,6 +8,7 @@ import PosterCard from "../components/PosterCard";
 import DetailsHero from "../components/DetailsHero";
 
 type Movie = {
+  id: number;
   title: string;
   tagline: string;
   overview: string;
@@ -83,8 +84,16 @@ function MovieDetailsPage() {
         backdrop_path={movie.backdrop_path}
         poster_path={movie.poster_path}
         rating={movie.vote_average}
-        year={movie.release_date.slice(0, 4)}
+        year={movie.release_date?.slice(0, 4) || ""}
         extra={`${movie.runtime} min`}
+        favorite={{
+          id: movie.id,
+          type: "movie",
+          title: movie.title,
+          poster_path: movie.poster_path,
+          vote_average: movie.vote_average,
+          release_date: movie.release_date,
+        }}
       >
         {movie.genres.map((genre) => (
           <Badge key={genre.id}>{genre.name}</Badge>

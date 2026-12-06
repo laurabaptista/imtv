@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import FavoriteButton from "./FavoriteButton";
+import type { Favorite } from "../favorites";
 import "./DetailsHero.css";
 
 const BACKDROP_URL = "https://image.tmdb.org/t/p/w1280";
@@ -11,6 +13,7 @@ type DetailsHeroProps = {
   rating: number;
   year: string;
   extra: string;
+  favorite: Favorite;
   children: ReactNode;
 };
 
@@ -44,6 +47,9 @@ function DetailsHero(props: DetailsHeroProps) {
               <span>{props.extra}</span>
             </div>
             <div className="details-hero-genres">{props.children}</div>
+            <div className="details-hero-actions">
+              <FavoriteButton favorite={props.favorite} />
+            </div>
           </div>
         </div>
       </div>

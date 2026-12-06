@@ -66,6 +66,10 @@
   -webkit-backdrop-filter: blur(6px);
 }
 
+.details-hero-actions {
+  margin-top: 24px;
+}
+
 @media (max-width: 800px) {
   .details-hero-content {
     flex-direction: column;
@@ -82,4 +86,8 @@
   .details-hero-genres {
     justify-content: center;
   }
+}
+
+.details-hero-actions button {
+  min-width: 130px;
 }
