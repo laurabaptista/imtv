@@ -92,3 +92,7 @@
 .details-hero-actions {
   margin-top: 24px;
 }
+
+.details-hero-actions button {
+  min-width: 140px;
+}
