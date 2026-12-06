@@ -6,6 +6,7 @@ import MovieDetailsPage from "./pages/MovieDetailsPage";
 import TvDetailsPage from "./pages/TvDetailsPage";
 import Navbar from "./components/Navbar";
 import "./App.css";
+import SearchPage from "./pages/SearchPage";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/tv" element={<TvPage />} />
           <Route path="/movie/:id" element={<MovieDetailsPage />} />
           <Route path="/tv/:id" element={<TvDetailsPage />} />
+          <Route path="/search" element={<SearchPage />} />
         </Routes>
       </div>
     </BrowserRouter>
