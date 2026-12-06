@@ -1,6 +1,7 @@
 # IMTV
 
 Movie and TV catalogue built with React, TypeScript, React Router and the TMDb API.
+Live site: https://imtv-liart.vercel.app/
 
 ## Features
 
