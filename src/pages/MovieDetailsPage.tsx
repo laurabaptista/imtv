@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import RatingStars from "../components/RatingStars";
 import Badge from "../components/Badge";
 import CastCard from "../components/CastCard";
 import CrewCard from "../components/CrewCard";
 import Loader from "../components/Loader";
 import PosterCard from "../components/PosterCard";
-
-const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
+import DetailsHero from "../components/DetailsHero";
 
 type Movie = {
   title: string;
@@ -17,6 +15,7 @@ type Movie = {
   runtime: number;
   vote_average: number;
   poster_path: string | null;
+  backdrop_path: string | null;
   genres: { id: number; name: string }[];
   credits: {
     cast: {
@@ -79,57 +78,57 @@ function MovieDetailsPage() {
 
   return (
     <div className="movie-details-page">
-      {movie.poster_path && (
-        <img src={`${IMAGE_URL}${movie.poster_path}`} alt={movie.title} />
-      )}
-
-      <h1>{movie.title}</h1>
-      <p>{movie.tagline}</p>
-      <p>
-        {movie.release_date.slice(0, 4)} · {movie.runtime} min
-      </p>
-      <RatingStars rating={movie.vote_average} />
-
-      {movie.genres.map((genre) => (
-        <Badge key={genre.id}>{genre.name}</Badge>
-      ))}
-
-      <h2>Overview</h2>
-      <p>{movie.overview}</p>
-
-      <h2>Cast</h2>
-      <div className="cast-row">
-        {movie.credits.cast.slice(0, 20).map((person) => (
-          <CastCard
-            key={person.id}
-            name={person.name}
-            character={person.character}
-            profile_path={person.profile_path}
-          />
+      <DetailsHero
+        title={movie.title}
+        backdrop_path={movie.backdrop_path}
+        poster_path={movie.poster_path}
+        rating={movie.vote_average}
+        year={movie.release_date.slice(0, 4)}
+        extra={`${movie.runtime} min`}
+      >
+        {movie.genres.map((genre) => (
+          <Badge key={genre.id}>{genre.name}</Badge>
         ))}
-      </div>
+      </DetailsHero>
 
-      <h2>Crew</h2>
-      <div className="crew-grid">
-        {crew.map((person) => (
-          <CrewCard
-            key={`${person.id}-${person.job}`}
-            name={person.name}
-            job={person.job}
-          />
-        ))}
-      </div>
+      <div className="container">
+        <h2>Overview</h2>
+        <p>{movie.overview}</p>
 
-      {movie.recommendations.results.length > 0 && (
-        <>
-          <h2>More like this</h2>
-          <div className="row row-scroll">
-            {movie.recommendations.results.map((item) => (
-              <PosterCard key={item.id} type="movie" item={item} />
-            ))}
-          </div>
-        </>
-      )}
+        <h2>Cast</h2>
+        <div className="cast-row">
+          {movie.credits.cast.slice(0, 20).map((person) => (
+            <CastCard
+              key={person.id}
+              name={person.name}
+              character={person.character}
+              profile_path={person.profile_path}
+            />
+          ))}
+        </div>
+
+        <h2>Crew</h2>
+        <div className="crew-grid">
+          {crew.map((person) => (
+            <CrewCard
+              key={`${person.id}-${person.job}`}
+              name={person.name}
+              job={person.job}
+            />
+          ))}
+        </div>
+
+        {movie.recommendations.results.length > 0 && (
+          <>
+            <h2>More like this</h2>
+            <div className="row row-scroll">
+              {movie.recommendations.results.map((item) => (
+                <PosterCard key={item.id} type="movie" item={item} />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
     </div>
   );
 }
