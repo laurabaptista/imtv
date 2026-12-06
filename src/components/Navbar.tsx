@@ -27,7 +27,7 @@ function Navbar() {
             <Button variant="color2">Movies</Button>
           </NavLink>
           <NavLink to="/tv">
-            <Button variant="color2">TV Shows</Button>
+            <Button variant="color2">Series</Button>
           </NavLink>
           <NavLink to="/favorites">
             <Button variant="color2">Favorites</Button>

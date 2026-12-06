@@ -56,7 +56,7 @@ function SearchPage() {
   }, [query]);
 
   return (
-    <div className="container">
+    <div>
       <h2>Results for: {query}</h2>
 
       {loading && <Loader />}

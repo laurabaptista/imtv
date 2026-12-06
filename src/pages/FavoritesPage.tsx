@@ -5,7 +5,7 @@ function FavoritesPage() {
   const favorites = getFavorites();
 
   return (
-    <div className="container">
+    <div>
       <h2>Favorites</h2>
 
       {favorites.length === 0 && (

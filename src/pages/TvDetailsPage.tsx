@@ -112,7 +112,7 @@ function TvDetailsPage() {
         ))}
       </DetailsHero>
 
-      <div className="container">
+      <div>
         <h2>Overview</h2>
         <p>{tv.overview}</p>
 
