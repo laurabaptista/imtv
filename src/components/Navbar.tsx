@@ -2,8 +2,8 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link, NavLink, useNavigate } from "react-router";
 import Button from "./Button";
-import "./Navbar.css";
 import ThemeToggle from "./ThemeToggle";
+import "./Navbar.css";
 
 function Navbar() {
   const [text, setText] = useState("");
@@ -18,16 +18,18 @@ function Navbar() {
   return (
     <header className="navbar-wrapper">
       <nav className="navbar container">
-        <Link to="/" className="navbar-logo">
-          IMTV
-        </Link>
+        <div className="navbar-left">
+          <Link to="/" className="navbar-logo">
+            IMTV
+          </Link>
+        </div>
 
         <div className="navbar-links">
           <NavLink to="/movies">
             <Button variant="color2">Movies</Button>
           </NavLink>
           <NavLink to="/tv">
-            <Button variant="color2">Series</Button>
+            <Button variant="color2">TV Shows</Button>
           </NavLink>
           <NavLink to="/favorites">
             <Button variant="color2">Favorites</Button>
@@ -56,6 +58,7 @@ function Navbar() {
               onChange={(event) => setText(event.target.value)}
             />
           </form>
+
           <ThemeToggle />
         </div>
       </nav>
